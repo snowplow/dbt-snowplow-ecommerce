@@ -63,8 +63,7 @@ You may obtain a copy of the Snowplow Personal and Academic License Version 1.0 
                             snowplow_events_table=var('snowplow__events_table', 'events'),
                             entities_or_sdes=contexts,
                             event_filter={
-                                'event_names': var('snowplow__ecommerce_event_names', ['snowplow_ecommerce_action']),
-                                'case_sensitive': var('snowplow__ecommerce_event_names_case_sensitive', false)
+                                'event_names': var('snowplow__ecommerce_event_names', ['snowplow_ecommerce_action'])
                             }
     ) %}
 
