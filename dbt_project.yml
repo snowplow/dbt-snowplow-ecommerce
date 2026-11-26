@@ -65,6 +65,8 @@ vars:
     snowplow__disable_ecommerce_products: false
     snowplow__disable_ecommerce_transactions: false
     snowplow__ecommerce_event_names: ['snowplow_ecommerce_action']
+    # Exact names can enable pruning on tables partitioned by event_name.
+    snowplow__ecommerce_event_names_case_sensitive: false
     snowplow__carts_passthroughs: []
     snowplow__checkout_passthroughs: []
     snowplow__products_passthroughs: []

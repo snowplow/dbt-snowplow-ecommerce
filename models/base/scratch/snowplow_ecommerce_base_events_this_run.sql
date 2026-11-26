@@ -62,7 +62,10 @@ You may obtain a copy of the Snowplow Personal and Academic License Version 1.0 
                             snowplow_events_schema=var('snowplow__atomic_schema', 'atomic'),
                             snowplow_events_table=var('snowplow__events_table', 'events'),
                             entities_or_sdes=contexts,
-                            event_names=var('snowplow__ecommerce_event_names', ['snowplow_ecommerce_action'])
+                            event_filter={
+                                'event_names': var('snowplow__ecommerce_event_names', ['snowplow_ecommerce_action']),
+                                'case_sensitive': var('snowplow__ecommerce_event_names_case_sensitive', false)
+                            }
     ) %}
 
 {% set base_query_cols = get_column_schema_from_query( 'select * from (' + base_events_query +') a') %}
