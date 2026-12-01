@@ -25,7 +25,8 @@ for db in ${DATABASES[@]}; do
 
   echo "Snowplow e-commerce integration tests: Seeding data"
 
-  eval "dbt seed --full-refresh --target $db" || exit 1;
+  # Glue model schemas do not exist until the first model run.
+  dbt seed --cache-selected-only --full-refresh --target "$db" || exit 1
 
   echo "Snowplow e-commerce integration tests: Execute models (no mobile) - run 0/4"
 

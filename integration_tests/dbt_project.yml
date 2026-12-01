@@ -49,6 +49,7 @@ vars:
     snowplow__backfill_limit_days: 30
     snowplow__sde_ecommerce_action: 'com_snowplowanalytics_snowplow_ecommerce_action_1'
     snowplow__enable_mobile_events: true
+    snowplow__ecommerce_event_names: ['Snowplow_Ecommerce_Action']
     snowplow__app_id: ['ecom-accel', 'DemoID']
     snowplow__cart_passthroughs: [{'sql': 'e.event_id', 'alias': 'event_id2'}]
     snowplow__checkout_passthroughs: [{'sql': 'event_id', 'alias': 'event_id2'}]
