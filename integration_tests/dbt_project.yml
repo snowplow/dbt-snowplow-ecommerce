@@ -47,6 +47,7 @@ vars:
     snowplow__session_context: 'com_snowplowanalytics_snowplow_client_session_1'
     snowplow__start_date: "2022-10-01"
     snowplow__backfill_limit_days: 30
+    snowplow__databricks_catalog: "{{ env_var('DATABRICKS_TEST_CATALOG', '') | trim or 'hive_metastore' }}"
     snowplow__sde_ecommerce_action: 'com_snowplowanalytics_snowplow_ecommerce_action_1'
     snowplow__enable_mobile_events: true
     snowplow__ecommerce_event_names: ['Snowplow_Ecommerce_Action']
@@ -138,6 +139,9 @@ seeds:
           event_format: "{{ 'string' if target.type in ['bigquery', 'databricks', 'spark'] else 'varchar' }}"
           event_version: "{{ 'string' if target.type in ['bigquery', 'databricks', 'spark'] else 'varchar' }}"
           event_fingerprint: "{{ 'string' if target.type in ['bigquery', 'databricks', 'spark'] else 'varchar' }}"
+          contexts_com_snowplowanalytics_snowplow_client_session_1_0_1: "{{ 'varchar(65535)' if target.type == 'redshift' else ('string' if target.type in ['bigquery', 'databricks', 'spark'] else 'varchar') }}"
+          contexts_com_snowplowanalytics_snowplow_ecommerce_checkout_step_1_0_0: "{{ 'varchar(65535)' if target.type == 'redshift' else ('string' if target.type in ['bigquery', 'databricks', 'spark'] else 'varchar') }}"
+          contexts_com_snowplowanalytics_snowplow_ecommerce_product_1_0_0: "{{ 'varchar(65535)' if target.type == 'redshift' else ('string' if target.type in ['bigquery', 'databricks', 'spark'] else 'varchar') }}"
       com_snowplowanalytics_snowplow_ecommerce_action_1:
         +enabled: "{{ (target.type in ['redshift', 'postgres']) | as_bool() }}"
         +column_types:
