@@ -28,6 +28,7 @@ The latest version of the snowplow-ecommerce package supports Redshift, BigQuery
 - Have the [`webPage` context][webpage-context] enabled.
 - Have the following e-commerce contexts enabled: user, checkout_step, page, transaction, cart
 - Track the e-commerce tracking action events on your website
+- dbt Core 1.10.6+ or dbt v2 (Fusion) on Snowflake, BigQuery, Amazon Redshift, and Databricks Unity Catalog (Redshift on dbt Core 1.x requires `dbt-redshift >=1.10.0`; PostgreSQL, Spark, and Databricks legacy Hive Metastore deployments should continue using dbt Core 1.x).
 
 ### Installation
 
